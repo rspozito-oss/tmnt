@@ -10,6 +10,12 @@ Idioma: português. Modo aprendizado: explicar o que vou fazer e esperar autoriz
 - Co-op local de 1 a 4 jogadores; o início é single-player escolhendo entre as 4 tartarugas. Online fica para o futuro (só deixar espaços de UI para vidas e pontos).
 - Meta: 60 fps em RTX 3060 Laptop 6 GB, 16 GB de RAM. Texturas de 512 a 1024 px, luz mais baked que dinâmica.
 
+## Entrada (input)
+- Teclado navega (WASD e setas); mouse ataca e aciona elementos (botão esquerdo = ataque principal, direito = secundário).
+- Todo código de jogo lê comandos por IPlayerInputSource/PlayerCommands (Tmnt.Core), nunca direto de um dispositivo. Assim, controle ou co-op remoto (online, futuro) entram trocando só a fonte.
+- Atenção: com apenas um mouse, os jogadores locais 2 a 4 precisarão de controle; a decidir.
+- Nos namespaces Tmnt.*, "Camera" e "Input" colidem com UnityEngine.Camera/Input: escrever UnityEngine.Camera quando preciso.
+
 ## Bibliotecas (Assembly Definitions)
 Tmnt.Core, Tmnt.Input, Tmnt.Characters, Tmnt.Combat, Tmnt.Camera, Tmnt.Special, Tmnt.Enemies, Tmnt.UI, Tmnt.Levels.
 Cada uma só referencia as que declara; Core não depende de ninguém.
