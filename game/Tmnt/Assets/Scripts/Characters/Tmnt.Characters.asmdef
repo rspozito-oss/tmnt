@@ -1,0 +1,17 @@
+{
+    "name": "Tmnt.Characters",
+    "rootNamespace": "Tmnt.Characters",
+    "references": [
+        "Tmnt.Core",
+        "Tmnt.Input"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferencesRequired": false
+}

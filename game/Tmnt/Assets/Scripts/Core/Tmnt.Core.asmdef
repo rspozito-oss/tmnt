@@ -1,0 +1,14 @@
+{
+    "name": "Tmnt.Core",
+    "rootNamespace": "Tmnt.Core",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferencesRequired": false
+}

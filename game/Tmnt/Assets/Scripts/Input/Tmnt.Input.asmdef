@@ -1,0 +1,17 @@
+{
+    "name": "Tmnt.Input",
+    "rootNamespace": "Tmnt.Input",
+    "references": [
+        "Tmnt.Core",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferencesRequired": false
+}

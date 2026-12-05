@@ -1,0 +1,17 @@
+{
+    "name": "Tmnt.Combat",
+    "rootNamespace": "Tmnt.Combat",
+    "references": [
+        "Tmnt.Core",
+        "Tmnt.Characters"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferencesRequired": false
+}

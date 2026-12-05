@@ -1,0 +1,16 @@
+{
+    "name": "Tmnt.UI",
+    "rootNamespace": "Tmnt.UI",
+    "references": [
+        "Tmnt.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferencesRequired": false
+}

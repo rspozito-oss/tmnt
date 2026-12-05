@@ -1,0 +1,18 @@
+{
+    "name": "Tmnt.Levels",
+    "rootNamespace": "Tmnt.Levels",
+    "references": [
+        "Tmnt.Core",
+        "Tmnt.Camera",
+        "Tmnt.Enemies"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferencesRequired": false
+}

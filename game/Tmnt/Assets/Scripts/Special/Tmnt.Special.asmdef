@@ -1,0 +1,19 @@
+{
+    "name": "Tmnt.Special",
+    "rootNamespace": "Tmnt.Special",
+    "references": [
+        "Tmnt.Core",
+        "Tmnt.Characters",
+        "Tmnt.Combat",
+        "Tmnt.Camera"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferencesRequired": false
+}
