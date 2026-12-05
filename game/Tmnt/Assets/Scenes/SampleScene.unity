@@ -280,6 +280,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Tmnt.Combat::Tmnt.Combat.AttackExecutor
   attack: {fileID: 11400000, guid: cc9af523624efb34fa8000a24d46a73c, type: 2}
+  aimSourceComponent: {fileID: 412998948}
 --- !u!114 &314679316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -592,6 +593,50 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &412998947
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 412998949}
+  - component: {fileID: 412998948}
+  m_Layer: 0
+  m_Name: Mira
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &412998948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 412998947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6851ff4bc8d776648a310aba437012c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Tmnt.Camera::Tmnt.Camera.PointerAim
+--- !u!4 &412998949
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 412998947}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.03181, y: 0, z: -6.96054}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &584149420
 GameObject:
   m_ObjectHideFlags: 0
@@ -1122,6 +1167,8 @@ MonoBehaviour:
   maxHealth: 50
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashSeconds: 0.1
+  glowColor: {r: 1, g: 0.85, b: 0.3, a: 1}
+  glowStrength: 1.5
 --- !u!1 &1658174396
 GameObject:
   m_ObjectHideFlags: 0
@@ -1329,3 +1376,4 @@ SceneRoots:
   - {fileID: 725009739}
   - {fileID: 584149422}
   - {fileID: 1455688682}
+  - {fileID: 412998949}

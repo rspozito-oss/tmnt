@@ -5,8 +5,9 @@ using UnityEngine;
 namespace Tmnt.Combat
 {
     /// <summary>
-    /// Durante a fase Ativo do golpe, procura alvos numa caixa à frente do personagem
-    /// e causa dano. Cada alvo leva dano uma única vez por golpe.
+    /// Causa o dano do golpe na fase Ativo. Dois caminhos:
+    /// - Alvo clicado: só ele leva dano, e o nível de proximidade decide se acerta e com que força.
+    /// - Clique no chão: a caixa à frente do personagem acha os alvos; cada um leva dano uma vez.
     /// O centro da caixa fica a "reach" metros à frente da posição do objeto.
     /// </summary>
     [RequireComponent(typeof(AttackExecutor))]
@@ -55,6 +56,37 @@ namespace Tmnt.Combat
             }
 
             AttackData attack = _executor.Attack;
+            IDamageable clicked = _executor.ClickedTarget;
+
+            if (clicked != null)
+            {
+                HitClicked(attack, clicked);
+            }
+            else
+            {
+                HitInBox(attack);
+            }
+        }
+
+        private void HitClicked(AttackData attack, IDamageable clicked)
+        {
+            if (!_alreadyHit.Add(clicked))
+            {
+                return;
+            }
+
+            float scale = attack.DamageScaleFor(_executor.ClickedLevel);
+            if (scale <= 0f)
+            {
+                return; // longe demais: o golpe sai, mas não acerta.
+            }
+
+            clicked.TakeDamage(Mathf.RoundToInt(attack.Damage * scale));
+            ApplyHitStop(attack, clicked as IHitStoppable);
+        }
+
+        private void HitInBox(AttackData attack)
+        {
             int count = Physics.OverlapBoxNonAlloc(
                 BoxCenter(attack),
                 attack.HitboxSize * 0.5f,
@@ -76,9 +108,24 @@ namespace Tmnt.Combat
                 IDamageable target = other.GetComponentInParent<IDamageable>();
                 if (target != null && _alreadyHit.Add(target))
                 {
+                    // Pega o IHitStoppable antes do dano: o alvo pode ser destruído por ele.
+                    IHitStoppable stoppable = other.GetComponentInParent<IHitStoppable>();
+
                     target.TakeDamage(attack.Damage);
+                    ApplyHitStop(attack, stoppable);
                 }
             }
+        }
+
+        private void ApplyHitStop(AttackData attack, IHitStoppable stoppable)
+        {
+            if (attack.HitStopSeconds <= 0f)
+            {
+                return;
+            }
+
+            stoppable?.ApplyHitStop(attack.HitStopSeconds);
+            _executor.ApplyHitStop(attack.HitStopSeconds);
         }
 
         private Vector3 BoxCenter(AttackData attack)
@@ -86,7 +133,7 @@ namespace Tmnt.Combat
             return transform.position + transform.forward * attack.Reach;
         }
 
-        // Desenha a caixa na Scene: vermelha durante o golpe ativo, amarela no resto.
+        // Desenha a caixa na Scene (vale para golpes clicados no chão): vermelha no ativo, amarela no resto.
         private void OnDrawGizmos()
         {
             AttackExecutor executor = GetComponent<AttackExecutor>();

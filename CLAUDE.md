@@ -13,7 +13,8 @@ Idioma: português. Modo aprendizado: explicar o que vou fazer e esperar autoriz
 ## Entrada (input)
 - Teclado navega (WASD e setas); mouse ataca e aciona elementos (botão esquerdo = ataque principal, direito = secundário).
 - Todo código de jogo lê comandos por IPlayerInputSource/PlayerCommands (Tmnt.Core), nunca direto de um dispositivo. Assim, controle ou co-op remoto (online, futuro) entram trocando só a fonte.
-- Atenção: com apenas um mouse, os jogadores locais 2 a 4 precisarão de controle; a decidir.
+- Decidido: o jogo é só PC, teclado e mouse. Sem controle nem analógico. Com um único mouse, o co-op de 2 a 4 jogadores no mesmo PC fica em aberto (a rever; o co-op online é o caminho provável).
+- Mira: o golpe vai para onde o mouse aponta (IAimSource). Clicar num alvo aplica o dano só nele, se estiver ao alcance.
 - Nos namespaces Tmnt.*, "Camera" e "Input" colidem com UnityEngine.Camera/Input: escrever UnityEngine.Camera quando preciso.
 
 ## Bibliotecas (Assembly Definitions)
