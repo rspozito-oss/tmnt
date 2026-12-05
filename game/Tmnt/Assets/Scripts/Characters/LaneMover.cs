@@ -14,6 +14,9 @@ namespace Tmnt.Characters
         [SerializeField] private float gravity = -20f;
         [SerializeField] private float turnSpeedDegreesPerSecond = 720f;
 
+        [Tooltip("Opcional: arraste aqui o objeto com CameraZoneProvider (ou outro IMovementFrameSource).")]
+        [SerializeField] private MonoBehaviour frameSourceComponent;
+
         private CharacterController _controller;
         private IPlayerInputSource _input;
         private IMovementFrameSource _frameSource;
@@ -29,6 +32,15 @@ namespace Tmnt.Characters
         {
             _controller = GetComponent<CharacterController>();
             _input = GetComponent<IPlayerInputSource>();
+
+            if (frameSourceComponent is IMovementFrameSource source)
+            {
+                _frameSource = source;
+            }
+            else if (frameSourceComponent != null)
+            {
+                Debug.LogError("O componente em Frame Source Component não implementa IMovementFrameSource.", this);
+            }
 
             if (_input == null)
             {
