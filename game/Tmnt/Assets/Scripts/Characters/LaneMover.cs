@@ -21,6 +21,25 @@ namespace Tmnt.Characters
         private IPlayerInputSource _input;
         private IMovementFrameSource _frameSource;
         private float _verticalVelocity;
+        private bool _hasActionMotion;
+        private Vector3 _actionVelocity;
+
+        /// <summary>
+        /// Assume o movimento horizontal (ignora o teclado e a rotação). Usado pelos golpes
+        /// para avançar o personagem. A gravidade continua valendo.
+        /// </summary>
+        public void SetActionMotion(Vector3 horizontalVelocity)
+        {
+            _hasActionMotion = true;
+            _actionVelocity = horizontalVelocity;
+        }
+
+        /// <summary>Devolve o movimento ao jogador.</summary>
+        public void ClearActionMotion()
+        {
+            _hasActionMotion = false;
+            _actionVelocity = Vector3.zero;
+        }
 
         /// <summary>Define quem decide o frame de movimento (zona de câmera). Sem isso, usa o padrão.</summary>
         public void SetFrameSource(IMovementFrameSource frameSource)
@@ -56,7 +75,9 @@ namespace Tmnt.Characters
                 ? _frameSource.GetFrame(transform.position)
                 : MovementFrame.Default;
 
-            Vector3 horizontal = frame.ToWorld(commands.Move) * speed;
+            Vector3 horizontal = _hasActionMotion
+                ? _actionVelocity
+                : frame.ToWorld(commands.Move) * speed;
 
             if (_controller.isGrounded && _verticalVelocity < 0f)
             {
@@ -68,7 +89,10 @@ namespace Tmnt.Characters
             velocity.y = _verticalVelocity;
             _controller.Move(velocity * Time.deltaTime);
 
-            FaceDirection(horizontal);
+            if (!_hasActionMotion)
+            {
+                FaceDirection(horizontal);
+            }
         }
 
         private void FaceDirection(Vector3 horizontal)
